@@ -169,6 +169,15 @@ class MySqlite
         );
     }
 
+    public static function now(?string $as = null): Expression
+    {
+        return self::raw(
+            DB::getDefaultConnection() === 'sqlite'
+                ? 'STRFTIME(\'%Y-%m-%d %H-%M-%S\', \'now\')' . self::as($as)
+                : 'NOW()' . self::as($as),
+        );
+    }
+
     /* Strings =============================== */
     public static function trim(
         string $needle,

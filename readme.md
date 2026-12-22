@@ -33,6 +33,7 @@ Laravel MySqlite provides syntax for the following MySQL/SQLite conversions:
 | MySqlite::jsonUnquote()        | `JSON_UNQUOTE()`                     | `TRIM(")`                            | Performs a trim on quotation marks                              |
 | MySqlite::mid()                | `MID(column, start, length)`         | `SUBSTR(column, start, length)`      |                                                                 |
 | MySqlite::month()              | `MONTH()`                            | `STRFTIME()`                         |                                                                 |
+| MySqlite::now()                | `NOW()`                              | `STRFTIME('%Y-%m-%d %H-%M-%S')`      |                                                                 |
 | MySqlite::setAutoIncrement()   | `ALTER TABLE...`                     | `UPDATE sqlite_sequence...`          | Used as a standalone statement                                  |
 | MySqlite::trim()               | `TRIM()`                             | `TRIM()`, `LTRIM()`, `RTRIM()`       | Pass literal strings with quotation marks, such as `'"String"'` |
 | MySqlite::weekday()            | `WEEKDAY(column)`                    | `STRFTIME(%u, column) - 1`           |                                                                 |
